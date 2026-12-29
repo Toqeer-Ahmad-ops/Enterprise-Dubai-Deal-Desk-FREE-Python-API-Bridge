@@ -1,0 +1,6 @@
+.venv # Exclude the local virtual environment from the build context
+.git # Exclude Git history from the build context
+.pytest_cache # Exclude pytest cache from the build context
+__pycache__ # Exclude Python bytecode folders from the build context
+tests # Exclude tests from the runtime image context
+scripts # Exclude local proof scripts from the runtime image context
