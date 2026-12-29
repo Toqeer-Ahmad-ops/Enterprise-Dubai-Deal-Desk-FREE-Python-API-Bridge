@@ -204,3 +204,20 @@ Windows PowerShell 5.1 note: `Invoke-RestMethod` can decode UTF-8 Arabic JSON as
 ## Next step
 
 Day 17: integrate this API with the existing automation stack, enforce idempotency with stored keys, and route Hot, Warm, Cold, and `needs_human` outcomes into CRM and notification workflows.
+---
+
+## 👨‍💻 Author
+
+Toqeer Ahmad
+
+- GitHub: https://github.com/Toqeer-Ahmad-ops
+- LinkedIn: https://www.linkedin.com/in/toqeer-ahmad-498800220
+
+## 📄 License
+
+All rights reserved. Portfolio review only. No reuse, copying, modification, redistribution, or derivative work without written permission. See `LICENSE.md`.
+
+## 🔗 Related
+
+- Day 14/15 Multi-Agent Supervisor: https://github.[STRIPPED 75 bytes]
+- UAE AI Sprint: https://github.com/Toqeer-Ahmad-ops/UAE-AI-Sprint
