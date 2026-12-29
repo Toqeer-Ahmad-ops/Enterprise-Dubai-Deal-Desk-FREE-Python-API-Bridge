@@ -1,32 +1,62 @@
-# Day 16 Python API Bridge: Deterministic Lead Scoring API
+# ✅🐍 Day 16/30 Python API Bridge - Enterprise Dubai Deal Desk - FREE Stack
 
-Python 3.13 | FastAPI | Pydantic | Docker | pytest
+## FastAPI Intake + Deterministic Scoring Service
 
-A stateless FastAPI service that scores Dubai real estate leads with deterministic rules. No LLM decides the score. Same input gives same score, same band, same reason codes, and bilingual English and Arabic messages.
+![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI Intake API](https://img.shields.io/badge/FastAPI-Intake_API-009688?style=flat-square&logo=fastapi&logoColor=white) ![Pydantic Validation](https://img.shields.io/badge/Pydantic-Validation-E92063?style=flat-square&logo=pydantic&logoColor=white) ![Docker Healthy](https://img.shields.io/badge/Docker-Healthy-2496ED?style=flat-square&logo=docker&logoColor=white) ![pytest 27 passed](https://img.shields.io/badge/pytest-27_passed-0A9EDC?style=flat-square&logo=pytest&logoColor=white) ![Deterministic Scoring](https://img.shields.io/badge/Scoring-Deterministic-1F6FEB?style=flat-square) ![EN AR Messages](https://img.shields.io/badge/Messages-EN%2FAR-7C3AED?style=flat-square) ![FREE Stack](https://img.shields.io/badge/FREE-Stack-16A34A?style=flat-square) ![Dubai UAE](https://img.shields.io/badge/Dubai-UAE-F59E0B?style=flat-square)
+
+Bounded Python service that extracts lead scoring from the n8n supervisor into a testable API contract: Pydantic validation, deterministic Branch B scoring, bilingual EN/AR message, and human flag only for unknown location. No LLM. No database. No CRM write.
+
+> Day 16/30 UAE AI Automation Sprint | Hot 93 | Warm 59 | Cold 20 | pytest 27 passed | Docker healthy | Tier agreement 5/8 disclosed
+
+> Portfolio pilot. Not production deployed. Duplicate prevention stays in caller and database layer, documented in limitations.
+
+## 📊 Proof Snapshot
+
+| Proof | Result |
+| --- | --- |
+| Hot lead | Score 93, band `hot` |
+| Warm lead | Score 59, band `warm` |
+| Cold unknown location | Score 20, band `cold`, `needs_human=true` |
+| Invalid language | HTTP 422 validation response |
+| pytest | 27 passed |
+| Docker | Healthy on `127.0.0.1:8001` to container `8000` |
+| n8n parity delta | Tier agreement 5/8, disagreements explained |
+
+<p align="center">
+  <img src="screenshots/day16-proof-poster.png" alt="Day 16 Docker PowerShell proof and n8n parity delta table" width="640">
+</p>
 
 ## Why this exists
 
-Day 14 and Day 15 proved a multi-agent supervisor, Finance RAG, MCP, reliability hardening, and eval gates inside n8n. Day 16 moves one deterministic decision outside n8n into a testable Python API, so scoring can be versioned, unit tested, containerized, and explained node by node in interviews.
+[Day 14/15 Multi-Agent Supervisor](https://github.com/Toqeer-Ahmad-ops/Enterprise-Dubai-Deal-Desk-FREE-Multi-Agent-Supervisor) proved bounded routing, Finance RAG EN/AR, idempotent intake, CRM dispatch, and reliability hardening inside n8n. Scoring inside a workflow is hard to unit test, version, and reuse.
 
-Day 17 is the integration step. Day 16 does not write to a CRM, database, WhatsApp, or Telegram.
+Day 16 extracts the deterministic scoring part into a Python API bridge. n8n, CRM, or WhatsApp adapter can call the same contract, and pytest proves boundaries without LLM, database, secrets, or CRM write.
 
 ## Architecture
 
-```text
-Client or n8n HTTP node
-        |
-        v
-POST /v1/leads/score
-        |
-        v
-Pydantic strict request contract
-        |
-        v
-Deterministic scoring rules
-        |
-        v
-score + band + reasons + message_en + message_ar + needs_human + version
+```mermaid
+flowchart TD
+    A[Client / n8n / CRM / 【entity-WhatsApp¦canonical_name=WhatsApp】 adapter] --> B[POST /v1/leads/score]
+    B --> C[Pydantic validation]
+    C -->|Invalid| D[422 response]
+    C -->|Valid| E[Deterministic Branch B scoring]
+    E --> F[Band + score breakdown]
+    F --> G[EN/AR message + needs_human flag]
+    G --> H[JSON response only]
+    H --> I[No database write]
+    H --> J[No CRM write]
+    H --> K[No LLM call]
+
+    classDef primary fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc;
+    classDef success fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5;
+    classDef alert fill:#7f1d1d,stroke:#ef4444,stroke-width:2px,color:#fef2f2;
+
+    class A,B,C,E primary;
+    class F,G,H,I,J,K success;
+    class D alert;
 ```
+
+API returns JSON only. Caller owns persistence, duplicate prevention, CRM dispatch, and follow-up.
 
 ## Endpoints
 
