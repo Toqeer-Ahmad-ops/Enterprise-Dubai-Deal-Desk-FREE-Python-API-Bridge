@@ -2,11 +2,11 @@
 
 ## FastAPI Intake + Deterministic Scoring Service
 
-![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI Intake API](https://img.shields.io/badge/FastAPI-Intake_API-009688?style=flat-square&logo=fastapi&logoColor=white) ![Pydantic Validation](https://img.shields.io/badge/Pydantic-Validation-E92063?style=flat-square&logo=pydantic&logoColor=white) ![Docker Healthy](https://img.shields.io/badge/Docker-Healthy-2496ED?style=flat-square&logo=docker&logoColor=white) ![pytest 27 passed](https://img.shields.io/badge/pytest-27_passed-0A9EDC?style=flat-square&logo=pytest&logoColor=white) ![Deterministic Scoring](https://img.shields.io/badge/Scoring-Deterministic-1F6FEB?style=flat-square) ![EN AR Messages](https://img.shields.io/badge/Messages-EN%2FAR-7C3AED?style=flat-square) ![FREE Stack](https://img.shields.io/badge/FREE-Stack-16A34A?style=flat-square) ![Dubai UAE](https://img.shields.io/badge/Dubai-UAE-F59E0B?style=flat-square)
+![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI Intake API](https://img.shields.io/badge/FastAPI-Intake_API-009688?style=flat-square&logo=fastapi&logoColor=white) ![Pydantic Validation](https://img.shields.io/badge/Pydantic-Validation-E92063?style=flat-square&logo=pydantic&logoColor=white) ![Docker Healthy](https://img.shields.io/badge/Docker-Healthy-2496ED?style=flat-square&logo=docker&logoColor=white) ![pytest 35 passed](https://img.shields.io/badge/pytest-35_passed-0A9EDC?style=flat-square&logo=pytest&logoColor=white) ![Deterministic Scoring](https://img.shields.io/badge/Scoring-Deterministic-1F6FEB?style=flat-square) ![EN AR Messages](https://img.shields.io/badge/Messages-EN%2FAR-7C3AED?style=flat-square) ![FREE Stack](https://img.shields.io/badge/FREE-Stack-16A34A?style=flat-square) ![Dubai UAE](https://img.shields.io/badge/Dubai-UAE-F59E0B?style=flat-square)
 
-Bounded Python service that extracts lead scoring from the n8n supervisor into a testable API contract: Pydantic validation, deterministic Branch B scoring, bilingual EN/AR message, and human flag only for unknown location. No LLM. No database. No CRM write.
+Bounded Python service that moves lead scoring out of the n8n supervisor into a testable API contract: Pydantic validation, deterministic Branch B scoring, bilingual EN/AR message, and human flag only for unknown location. No LLM. No database. No CRM write.
 
-> Day 16/30 UAE AI Automation Sprint | Hot 93 | Warm 59 | Cold 20 | pytest 27 passed | Docker healthy | Tier agreement 5/8 disclosed
+> Day 16/30 UAE AI Automation Sprint | Hot 93 | Warm 59 | Cold 20 | pytest 35 passed | Docker healthy | Tier agreement 5/8 disclosed
 
 > Portfolio pilot. Not production deployed. Duplicate prevention stays in caller and database layer, documented in limitations.
 
@@ -18,7 +18,7 @@ Bounded Python service that extracts lead scoring from the n8n supervisor into a
 | Warm lead | Score 59, band `warm` |
 | Cold unknown location | Score 20, band `cold`, `needs_human=true` |
 | Invalid language | HTTP 422 validation response |
-| pytest | 27 passed |
+| pytest | 35 passed |
 | Docker | Healthy on `127.0.0.1:8001` to container `8000` |
 | n8n parity delta | Tier agreement 5/8, disagreements explained |
 
@@ -30,13 +30,13 @@ Bounded Python service that extracts lead scoring from the n8n supervisor into a
 
 [Day 14/15 Multi-Agent Supervisor](https://github.com/Toqeer-Ahmad-ops/Enterprise-Dubai-Deal-Desk-FREE-Multi-Agent-Supervisor) proved bounded routing, Finance RAG EN/AR, idempotent intake, CRM dispatch, and reliability hardening inside n8n. Scoring inside a workflow is hard to unit test, version, and reuse.
 
-Day 16 extracts the deterministic scoring part into a Python API bridge. n8n, CRM, or WhatsApp adapter can call the same contract, and pytest proves boundaries without LLM, database, secrets, or CRM write.
+Day 16 moves lead scoring into a Python API bridge with a new structured rubric. n8n, CRM, or WhatsApp adapter can call the same contract, and pytest proves boundaries without LLM, database, secrets, or CRM write.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    A[Client / n8n / CRM / 【entity-WhatsApp¦canonical_name=WhatsApp】 adapter] --> B[POST /v1/leads/score]
+    A[Client / n8n / CRM / WhatsApp adapter] --> B[POST /v1/leads/score]
     B --> C[Pydantic validation]
     C -->|Invalid| D[422 response]
     C -->|Valid| E[Deterministic Branch B scoring]
@@ -101,6 +101,8 @@ Branch B is a new structured rubric, not a copy of the old n8n message stub.
 
 `needs_human` is `true` only for unknown location. Exact bucket logic lives in `app/scoring.py` and is locked by pytest.
 
+Location matching uses the exact area name, in English or Arabic. In a comma separated address the last part counts, ignoring a trailing Dubai or UAE. Anything else scores as unknown and goes to human review. Substring matching was removed after it marked `Downtown Sharjah` as prime.
+
 Locked proof cases:
 
 | Case | Score | Band | needs_human |
@@ -153,8 +155,8 @@ In a second PowerShell window:
 ## Run with Docker
 
 ```powershell
-docker build -t day16-lead-scoring-api:1.0.0 .
-docker run -d --name day16-api-test -p 127.0.0.1:8001:8000 day16-lead-scoring-api:1.0.0
+docker build -t day16-lead-scoring-api:1.0.1 .
+docker run -d --name day16-api-test -p 127.0.0.1:8001:8000 day16-lead-scoring-api:1.0.1
 .\scripts\powershell-proof.ps1 -BaseUrl http://127.0.0.1:8001
 .\scripts\delta-proof.ps1 -BaseUrl http://127.0.0.1:8001
 docker logs day16-api-test
@@ -162,9 +164,9 @@ docker stop day16-api-test
 docker rm day16-api-test
 ```
 
-Docker proof is isolated: image `day16-lead-scoring-api:1.0.0`, container `day16-api-test`, host `127.0.0.1:8001` to container `8000`. The existing n8n container is not modified.
+Docker proof is isolated: image `day16-lead-scoring-api:1.0.1`, container `day16-api-test`, host `127.0.0.1:8001` to container `8000`. The existing n8n container is not modified.
 
-Note: `docker.io/library/day16-lead-scoring-api:1.0.0` in build output is Docker default naming for a local image. It does not mean the image was pushed.
+Note: `docker.io/library/day16-lead-scoring-api:1.0.1` in build output is Docker default naming for a local image. It does not mean the image was pushed.
 
 ## Example payload
 
@@ -184,7 +186,7 @@ Example response fields: `score`, `band`, `reasons`, `needs_human`, `message_en`
 
 ## Tests and proof
 
-- pytest suite: 27 passed at the Phase 5 gate
+- pytest suite: 35 passed after the location matching fix (the proof poster shows the earlier 27)
 - PowerShell proof: health, Hot, Warm, Cold, invalid language 422
 - Docker proof: same PowerShell proof against `127.0.0.1:8001`
 - Delta proof: tier agreement 5/8 against the old n8n message stub
