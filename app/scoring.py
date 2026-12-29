@@ -5,7 +5,7 @@ from app.models import Band, LeadScoreRequest  # Import the band type and valida
 PRIME_LOCATION_ALIASES = (  # Start prime location aliases worth 25 points
     "marina", "dubai marina", "downtown", "downtown dubai",  # Prime aliases for Marina and Downtown
     "palm", "palm jumeirah", "jbr", "jumeirah beach residence",  # Prime aliases for Palm and JBR
-    "business bay",  # Prime alias for Business Bay
+    "business bay", "jbr walk",  # Prime aliases for Business Bay and JBR Walk
 )  # End prime location aliases
 
 KNOWN_LOCATION_ALIASES = (  # Start known location aliases worth 15 points
@@ -31,20 +31,33 @@ class ScoreResult:  # Define the internal deterministic scoring result
     needs_human: bool  # Store whether human review is required
     breakdown: dict[str, int]  # Store points by scoring component
 
+ARABIC_PRIME_ALIASES = (  # Start Arabic names for prime areas
+    "دبي مارينا", "مرسى دبي", "وسط مدينة دبي", "نخلة جميرا",  # Marina, Downtown, and Palm
+    "الخليج التجاري",  # Business Bay
+)  # End Arabic prime names
+
+ARABIC_KNOWN_ALIASES = (  # Start Arabic names for known areas
+    "قرية جميرا الدائرية", "أبراج بحيرة جميرا", "دبي هيلز", "المرابع العربية",  # JVC, JLT, Hills, and Ranches
+)  # End Arabic known names
+
 def normalize_location(location: str) -> str:  # Normalize location text for matching
     cleaned = location.lower().replace("-", " ").replace("_", " ")  # Lowercase and replace separators with spaces
     return " ".join(cleaned.split())  # Collapse repeated spaces into one space
 
-def contains_alias(normalized_location: str, aliases: tuple[str, ...]) -> bool:  # Check whether any alias appears
-    return any(alias in normalized_location for alias in aliases)  # Return true on the first matching alias
+def area_name(location: str) -> str:  # Pick the area part of a comma separated address
+    parts = [normalize_location(part) for part in location.replace("،", ",").split(",")]  # Split on English and Arabic commas
+    parts = [part for part in parts if part]  # Drop empty parts
+    while len(parts) > 1 and parts[-1] in ("dubai", "uae", "دبي"):  # Check for a trailing city or country
+        parts.pop()  # Remove it so the area is last
+    return parts[-1] if parts else ""  # Return the last part, or nothing
 
 def location_points(location: str) -> tuple[int, str, bool]:  # Score location and return points, reason, human flag
-    normalized_location = normalize_location(location)  # Normalize the caller location once
-    if contains_alias(normalized_location, PRIME_LOCATION_ALIASES):  # Check prime locations first
+    area = area_name(location)  # Extract the area once
+    if area in PRIME_LOCATION_ALIASES + ARABIC_PRIME_ALIASES:  # Require an exact prime name
         return 25, "location_prime", False  # Prime location gets 25 and no human review
-    if contains_alias(normalized_location, KNOWN_LOCATION_ALIASES):  # Check known locations second
+    if area in KNOWN_LOCATION_ALIASES + ARABIC_KNOWN_ALIASES:  # Require an exact known name
         return 15, "location_known", False  # Known location gets 15 and no human review
-    return 5, "location_unknown", True  # Unknown location gets 5 and needs human review
+    return 5, "location_unknown", True  # Anything else gets 5 and needs human review
 
 def budget_points(budget_aed: int) -> tuple[int, str]:  # Score budget amount and return points plus reason
     if budget_aed >= 2_000_000:  # Check the highest budget tier first
