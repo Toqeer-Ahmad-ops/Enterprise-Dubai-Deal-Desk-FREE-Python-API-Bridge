@@ -10,5 +10,5 @@ def test_health_returns_ok() -> None:  # pytest discovers functions starting wit
     assert response.json() == {  # Health body must match the exact contract
         "status": "ok",  # Expected health status
         "service": "lead-scoring-api",  # Expected service name
-        "version": "1.0.0",  # Expected API version
+        "version": "1.0.1",  # Expected API version
     }  # End the expected health response dictionary

@@ -29,7 +29,7 @@ function Show-Result { # Define clean result printing without console mojibake
 $health = Invoke-RestMethod -Method Get -Uri "$BaseUrl/health" # Call the live health endpoint
 Assert-Equal $health.status "ok" "health.status" # Health status must be ok
 Assert-Equal $health.service "lead-scoring-api" "health.service" # Health service name must match
-Assert-Equal $health.version "1.0.0" "health.version" # Health version must match
+Assert-Equal $health.version "1.0.1" "health.version" # Health version must match
 Write-Host "HEALTH: PASS" # Print the health proof result
 $health | ConvertTo-Json -Depth 5 # Print the full health JSON
 

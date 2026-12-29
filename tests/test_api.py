@@ -29,8 +29,7 @@ def test_score_endpoint_hot_response() -> None:  # Test the full Hot endpoint re
     assert "Dubai Marina" in body["message_en"]  # English message must include the location
     assert "شكرًا" in body["message_ar"]  # Arabic message must contain Arabic text
     assert body["needs_human"] is False  # Prime location must not need human review
-    assert body["version"] == "1.0.0"  # API version must stay locked
-
+    assert body["version"] == "1.0.1"  # API version must stay locked
 def test_score_endpoint_unknown_location_needs_human() -> None:  # Test unknown location through the endpoint
     payload = valid_payload()  # Start from the valid payload
     payload.update({"language": "ar", "location": "Unknown Area", "budget_aed": 400_000, "bedrooms": 0, "timeline_days": 365, "source": "other"})  # Change the payload to the Cold unknown case

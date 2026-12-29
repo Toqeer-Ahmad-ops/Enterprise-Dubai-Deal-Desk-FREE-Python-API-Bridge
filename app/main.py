@@ -3,7 +3,7 @@ from app.models import LeadScoreRequest, LeadScoreResponse  # Import request and
 from app.scoring import score_lead  # Import the deterministic scoring function
 from fastapi import FastAPI  # Import the FastAPI application class
 
-API_VERSION = "1.0.0"  # Single API version reused by health and scoring responses
+API_VERSION = "1.0.1"  # Single API version reused by health and scoring responses
 SERVICE_NAME = "lead-scoring-api"  # Stable service name returned by the health endpoint
 
 app = FastAPI(title="Lead Scoring API", version=API_VERSION)  # Create the FastAPI application object
