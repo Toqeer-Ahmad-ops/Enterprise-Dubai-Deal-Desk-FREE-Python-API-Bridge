@@ -2,7 +2,15 @@
 
 ## FastAPI Intake + Deterministic Scoring Service
 
-![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI Intake API](https://img.shields.io/badge/FastAPI-Intake_API-009688?style=flat-square&logo=fastapi&logoColor=white) ![Pydantic Validation](https://img.shields.io/badge/Pydantic-Validation-E92063?style=flat-square&logo=pydantic&logoColor=white) ![Docker Healthy](https://img.shields.io/badge/Docker-Healthy-2496ED?style=flat-square&logo=docker&logoColor=white) ![pytest 35 passed](https://img.shields.io/badge/pytest-35_passed-0A9EDC?style=flat-square&logo=pytest&logoColor=white) ![Deterministic Scoring](https://img.shields.io/badge/Scoring-Deterministic-1F6FEB?style=flat-square) ![EN AR Messages](https://img.shields.io/badge/Messages-EN%2FAR-7C3AED?style=flat-square) ![FREE Stack](https://img.shields.io/badge/FREE-Stack-16A34A?style=flat-square) ![Dubai UAE](https://img.shields.io/badge/Dubai-UAE-F59E0B?style=flat-square)
+![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white) 
+![FastAPI Intake API](https://img.shields.io/badge/FastAPI-Intake_API-009688?style=flat-square&logo=fastapi&logoColor=white) 
+![Pydantic Validation](https://img.shields.io/badge/Pydantic-Validation-E92063?style=flat-square&logo=pydantic&logoColor=white) 
+![Docker Healthy](https://img.shields.io/badge/Docker-Healthy-2496ED?style=flat-square&logo=docker&logoColor=white) 
+![pytest 35 passed](https://img.shields.io/badge/pytest-35_passed-0A9EDC?style=flat-square&logo=pytest&logoColor=white) 
+![Deterministic Scoring](https://img.shields.io/badge/Scoring-Deterministic-1F6FEB?style=flat-square) 
+![EN AR Messages](https://img.shields.io/badge/Messages-EN%2FAR-7C3AED?style=flat-square) 
+![FREE Stack](https://img.shields.io/badge/FREE-Stack-16A34A?style=flat-square) 
+![Dubai UAE](https://img.shields.io/badge/Dubai-UAE-F59E0B?style=flat-square)
 
 Bounded Python service that moves lead scoring out of the n8n supervisor into a testable API contract: Pydantic validation, deterministic Branch B scoring, bilingual EN/AR message, and human flag only for unknown location. No LLM. No database. No CRM write.
 
@@ -221,5 +229,5 @@ All rights reserved. Portfolio review only. No reuse, copying, modification, red
 
 ## 🔗 Related
 
-- Day 14/15 Multi-Agent Supervisor: https://github.[STRIPPED 75 bytes]
+- Day 14/15 Multi-Agent Supervisor: https://github.com/Toqeer-Ahmad-ops/Enterprise-Dubai-Deal-Desk-FREE-Multi-Agent-Supervisor
 - UAE AI Sprint: https://github.com/Toqeer-Ahmad-ops/UAE-AI-Sprint
